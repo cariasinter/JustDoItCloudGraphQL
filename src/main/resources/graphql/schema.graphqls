@@ -1,0 +1,32 @@
+type User {
+    id: ID!
+    name: String!
+    userName: String!
+    email: String
+    tasks: [Task!]!
+}
+
+type Task {
+    id: ID!
+    userId: ID!
+    description: String
+    status: TaskStatus!
+    createdAt: String!
+}
+
+enum TaskStatus {
+    PENDING
+    INPROGRESS
+    DONE
+}
+
+type Query {
+    getUser(id: ID!): User
+    tasksForUser(userId: ID!): [Task!]!
+}
+
+type Mutation {
+    addTaskForUser(userId: ID!, description: String!, status: TaskStatus): Task!
+    updateTask(id: ID!, description: String, status: TaskStatus): Task!
+    deleteTask(id: ID!): Boolean!
+}

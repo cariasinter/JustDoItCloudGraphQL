@@ -1,0 +1,22 @@
+query MyQuery {
+  getUser(id: 1) {
+    email
+    id
+    name
+    tasks {
+      createdAt
+      description
+      id
+      status
+      userId
+    }
+    userName
+  }
+}
+
+query MyQuery {
+  tasksForUser(userId: "1") {
+    description
+    status
+  }
+}

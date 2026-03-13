@@ -1,0 +1,20 @@
+
+mutation {
+  addTaskForUser(userId: 1, description: "Nueva tarea 3 desde GraphQL", status: PENDING) {
+    id
+    description
+    status
+  }
+}
+
+mutation {
+  updateTask(id: 115, description: "Descripción actualizada", status: DONE) {
+    id
+    description
+    status
+  }
+}
+
+mutation {
+  deleteTask(id: 3)
+}

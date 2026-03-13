@@ -37,6 +37,9 @@ public class AuthenticationInterceptor implements HandlerInterceptor {
         return path.equals("/")
                 || path.startsWith("/login")
                 || path.startsWith("/css/")
+                || path.startsWith("/graphiql")
+                || path.startsWith("/graphql")
+                || path.startsWith("/error")
                 || path.startsWith("/images/");
 
     }

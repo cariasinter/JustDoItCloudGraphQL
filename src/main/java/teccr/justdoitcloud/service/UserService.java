@@ -31,4 +31,9 @@ public class UserService {
         }
         return userRepository.findByUserName(username.trim());
     }
+
+    // Expose basic findById for controllers / GraphQL
+    public Optional<User> findById(Long id) {
+        return userRepository.findById(id);
+    }
 }

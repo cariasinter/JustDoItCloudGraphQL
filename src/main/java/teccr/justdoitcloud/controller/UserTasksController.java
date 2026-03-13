@@ -6,11 +6,15 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.graphql.data.method.annotation.QueryMapping;
+import org.springframework.graphql.data.method.annotation.Argument;
+import org.springframework.graphql.data.method.annotation.MutationMapping;
 import teccr.justdoitcloud.data.Task;
 import teccr.justdoitcloud.data.User;
 import teccr.justdoitcloud.service.TaskService;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Slf4j
 @Controller
@@ -47,5 +51,30 @@ public class UserTasksController {
 
         taskService.addTaskToUser(user, newTask);
         return "redirect:/user/tasks";
+    }
+
+    // GraphQL query mapping for tasksForUser(userId: ID!): [Task!]!
+    @QueryMapping
+    public List<Task> tasksForUser(@Argument("userId") Long userId) {
+        return taskService.getTasksForUserId(userId);
+    }
+
+    @MutationMapping
+    public Task addTaskForUser(@Argument("userId") Long userId,
+                               @Argument("description") String description,
+                               @Argument("status") Task.Status status) {
+        return taskService.addTaskForUser(userId, description, status);
+    }
+
+    @MutationMapping
+    public Task updateTask(@Argument("id") Long id,
+                           @Argument("description") String description,
+                           @Argument("status") Task.Status status) {
+        return taskService.updateTask(id, description, status);
+    }
+
+    @MutationMapping
+    public Boolean deleteTask(@Argument("id") Long id) {
+        return taskService.deleteTask(id);
     }
 }
