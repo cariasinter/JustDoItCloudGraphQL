@@ -1,9 +1,9 @@
 type User {
     id: ID!
-    name: String!
+    name: String
     userName: String!
     email: String
-    tasks: [Task!]!
+    tasks: [Task]
 }
 
 type Task {
